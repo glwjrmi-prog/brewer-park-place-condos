@@ -43,18 +43,12 @@ const ANNOUNCEMENTS = [
 const DOCUMENTS = [
   {
     name: "Master Deed",
-    category: "Governing Document",
-    audience: "Public",
-    updated: "2026-12-01",
     link: "documents/2020-master-deed.pdf",
     notes: "Reading copy of the 2020 Master Deed, with links to the recorded pages.",
     status: "Active"
   },
   {
     name: "Drainage Maps",
-    category: "Property Map",
-    audience: "Public",
-    updated: "2026-12-01",
     links: [
       { href: "documents/bpp-drainage.png", label: "BPP Drainage Map (Image)" },
       { href: "documents/gaines-township-drain-map.pdf", label: "Full Gaines Township Drain Map (PDF)" }
@@ -64,9 +58,6 @@ const DOCUMENTS = [
   },
   {
     name: "Annual Budget 2026",
-    category: "Financial",
-    audience: "Residents Only",
-    updated: "2026-05-02",
     link: "https://drive.google.com/file/d/1ZIRPE_TGtmkLj8n0_ZEUg6X4uCacnTys/view?usp=sharing",
     notes: "2025–2026 approved HOA budget.",
     status: "Active"
