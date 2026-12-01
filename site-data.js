@@ -51,12 +51,15 @@ const DOCUMENTS = [
     status: "Active"
   },
   {
-    name: "Gaines Township Drain Map",
+    name: "Drainage Maps",
     category: "Property Map",
     audience: "Public",
     updated: "2026-12-01",
-    link: "documents/gaines-township-drain-map.pdf",
-    notes: "PDF map from the Kent County Drain Commissioner, dated September 21, 2023.",
+    links: [
+      { href: "documents/bpp-drainage.png", label: "BPP Drainage Map (Image)" },
+      { href: "documents/gaines-township-drain-map.pdf", label: "Full Gaines Township Drain Map (PDF)" }
+    ],
+    notes: "Brewer Park Place drainage detail from the Kent County Drain Commissioner's September 21, 2023 Gaines Township Drain Map.",
     status: "Active"
   },
   {
@@ -169,11 +172,13 @@ function renderDocuments(query = "") {
           ${escapeHTML(d.category)} • ${escapeHTML(d.audience)} • Updated ${escapeHTML(d.updated)}
         </div>
         <p>${escapeHTML(d.notes)}</p>
-        <p>
-          <a class="button-link" href="${escapeHTML(d.link)}" target="_blank" rel="noopener">
-            Open document
-          </a>
-        </p>
+        ${(d.links ?? [{ href: d.link, label: "Open document", newTab: true }]).map(link => `
+          <p>
+            <a class="button-link" href="${escapeHTML(link.href)}"${link.newTab ? ' target="_blank" rel="noopener"' : ""}>
+              ${escapeHTML(link.label)}
+            </a>
+          </p>
+        `).join("")}
       </article>
     `).join("") || `<p>No matching documents found.</p>`;
 }
