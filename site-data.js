@@ -159,9 +159,6 @@ function renderDocuments(query = "") {
     .map(d => `
       <article class="card searchable">
         <h3>${escapeHTML(d.name)}</h3>
-        <div class="meta">
-          ${escapeHTML(d.category)} • ${escapeHTML(d.audience)} • Updated ${escapeHTML(d.updated)}
-        </div>
         <p>${escapeHTML(d.notes)}</p>
         ${(d.links ?? [{ href: d.link, label: "Open document", newTab: true }]).map(link => `
           <p>
