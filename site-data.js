@@ -42,12 +42,12 @@ const ANNOUNCEMENTS = [
 
 const DOCUMENTS = [
   {
-    name: "2020 Recorded Master Deed (Pages 1–20)",
+    name: "Master Deed",
     category: "Governing Document",
     audience: "Public",
     updated: "2026-12-01",
-    link: "documents/2020-recorded-master-deed-pages-1-20.pdf",
-    notes: "Searchable PDF of the consolidating master deed. The complete Kent County recording is 77 pages.",
+    link: "documents/2020-master-deed.pdf",
+    notes: "Reading copy of the 2020 Master Deed, with links to the recorded pages.",
     status: "Active"
   },
   {
