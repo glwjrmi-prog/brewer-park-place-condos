@@ -44,8 +44,7 @@ const DOCUMENTS = [
   {
     name: "Master Deed",
     links: [
-      { href: "documents/2020-master-deed-complete.pdf", label: "Open Complete Master Deed (PDF)", newTab: true },
-      { href: "documents/2020-master-deed.pdf", label: "Open Master Deed Reading Guide (PDF)", newTab: true }
+      { href: "documents/2020-master-deed-complete.pdf", label: "Open Complete Master Deed (PDF)", newTab: true }
     ],
     notes: "Complete 2020 recording with the bylaws, subdivision plan, and drainage schedule.",
     status: "Active"
