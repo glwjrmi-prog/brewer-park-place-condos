@@ -794,7 +794,7 @@ const residents = [
 "name": "Mike & Kara Johnson",
 "phone1": "616-717-1119",
 "email1": "",
-"phone2": "",
+"phone2": "616-717-1408",
 "email2": "",
 "notes": "",
 "x": 90,
