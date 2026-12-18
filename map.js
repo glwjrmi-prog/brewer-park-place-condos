@@ -1,5 +1,5 @@
-/* Community map resident data and behavior /
-/ Embedded Community Map Dashboard Script */
+/* Community map resident data and behavior */
+/* Embedded Community Map Dashboard Script */
 const residents = [
 {
 "unit": 1,
@@ -886,40 +886,41 @@ const residents = [
 }
 ];
 const mapInner=document.getElementById('mapInner'); const detail=document.getElementById('detail'); const search=document.getElementById('search'); const resultList=document.getElementById('resultList');
-function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&','<':'<','>':'>',"'":''','"':'"'}[c]));}
-function phoneLink(phone){ if(!phone) return '<span class="note">Missing</span>'; const digits=phone.replace(/\D/g,''); if(digits.length!==10) return <span class="note">${esc(phone)} — check number</span>; return <a href="tel:${digits}">${esc(phone)}</a>; }
+function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function phoneLink(phone){ if(!phone) return '<span class="note">Missing</span>'; const digits=phone.replace(/\D/g,''); if(digits.length!==10) return `<span class="note">${esc(phone)} — check number</span>`; return `<a href="tel:${digits}">${esc(phone)}</a>`; }
 function contactBlock(label, phone, email) {
-if (!phone && !email) return "";
+  if (!phone && !email) return "";
 
-return     <div class="info-row">
+  return `
+    <div class="info-row">
       <div class="label">${esc(label)}</div>
       <div class="value phone">
         ${phone ? phoneLink(phone) : ""}
         ${phone && email ? "<br>" : ""}
-        ${email ?<a href="mailto:${esc(email)}">${esc(email)}</a>: ""}
+        ${email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ""}
       </div>
     </div>
- ;
+  `;
 }
 function renderDetail(r){
-document.querySelectorAll('.marker').forEach(m=>m.classList.remove('active','search-match'));
+  document.querySelectorAll('.marker').forEach(m=>m.classList.remove('active','search-match'));
 
-const marker=document.querySelector(.marker[data-unit="${r.unit}"]);
-if(marker) marker.classList.add('active');
+  const marker=document.querySelector(`.marker[data-unit="${r.unit}"]`);
+  if(marker) marker.classList.add('active');
 
-detail.innerHTML=`
-<h2>${esc(r.name)}</h2>
+  detail.innerHTML=`
+    <h2>${esc(r.name)}</h2>
 
-<div class="sub">Unit ${r.unit} • Street # ${esc(r.address)}</div>
+    <div class="sub">Unit ${r.unit} • Street # ${esc(r.address)}</div>
 
-${contactBlock(r.first || "Primary Contact", r.phone1, r.email1)}
+    ${contactBlock(r.first || "Primary Contact", r.phone1, r.email1)}
 
 ${contactBlock(r.second || "Secondary Contact", r.phone2, r.email2)}
-<div class="info-row">
-<div class="label">Tell something about yourself.</div>
-<div class="value ${r.notes ? 'note' : ''}">${esc(r.notes || 'No issues flagged')}</div>
-</div>
-;
+    <div class="info-row">
+      <div class="label">Tell something about yourself.</div>
+      <div class="value ${r.notes ? 'note' : ''}">${esc(r.notes || 'No issues flagged')}</div>
+    </div>
+  `;
 }
     function addMarkers(){ 
   residents.forEach(r=>{ 
@@ -928,57 +929,58 @@ ${contactBlock(r.second || "Secondary Contact", r.phone2, r.email2)}
     m.style.left=r.x+'px'; 
     m.style.top=r.y+'px'; 
     m.dataset.unit=r.unit; 
-    m.title=${r.address} Brewer Park Circle - ${r.name}; 
-    m.setAttribute('aria-label',${r.address} Brewer Park Circle, ${r.name}`);
-m.textContent = r.address;
-m.addEventListener('click',()=>renderDetail(r));
-mapInner.appendChild(m);
-});
+    m.title=`${r.address} Brewer Park Circle - ${r.name}`; 
+    m.setAttribute('aria-label',`${r.address} Brewer Park Circle, ${r.name}`); 
+    m.textContent = r.address;
+    m.addEventListener('click',()=>renderDetail(r)); 
+    mapInner.appendChild(m); 
+  }); 
 }
 function selectUnit(unit){ const r=residents.find(x=>x.unit===unit); if(r) renderDetail(r); }
 function filterResidents(q){ q=q.trim().toLowerCase(); if(!q) return residents; return residents.filter(r=>String(r.unit).includes(q)||String(r.address).includes(q)||r.name.toLowerCase().includes(q)||r.last.toLowerCase().includes(q)||r.first.toLowerCase().includes(q)||r.second.toLowerCase().includes(q)); }
 
 function highlightSearchResults(items) {
-document.querySelectorAll('.marker').forEach(m => m.classList.remove('search-match'));
+  document.querySelectorAll('.marker').forEach(m => m.classList.remove('search-match'));
 
-items.forEach(r => {
-const marker = document.querySelector(.marker[data-unit="${r.unit}"]);
-if (marker) marker.classList.add('search-match');
-});
+  items.forEach(r => {
+    const marker = document.querySelector(`.marker[data-unit="${r.unit}"]`);
+    if (marker) marker.classList.add('search-match');
+  });
 
-if (items.length === 1) {
-renderDetail(items[0]);
-const marker = document.querySelector(.marker[data-unit="${items[0].unit}"]);
-if (marker) {
-marker.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-}
-}
+  if (items.length === 1) {
+    renderDetail(items[0]);
+    const marker = document.querySelector(`.marker[data-unit="${items[0].unit}"]`);
+    if (marker) {
+      marker.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+    }
+  }
 }
 function renderList(items){
-resultList.innerHTML = items.map(r =>     <div class="list-item" onclick="selectUnit(${r.unit})">
+  resultList.innerHTML = items.map(r => `
+    <div class="list-item" onclick="selectUnit(${r.unit})">
       <strong>${esc(r.address)} Brewer Park Circle</strong>
       <span class="badge">Unit ${r.unit}</span><br>
       ${esc(r.name)}
     </div>
- ).join('');
+  `).join('');
 }
-search.addEventListener('input',()=>{ const items=filterResidents(search.value); renderList(items); if(items.length===1) renderDetail(items[0]); });
+search.addEventListener('input',()=>{ const items=filterResidents(search.value); renderList(items); const exact=items.find(r=>String(r.address)===search.value.trim()); if(exact) renderDetail(exact); if(search.value.trim()) highlightSearchResults(items); else clearSearch(); });
 function clearSearch(){ search.value=''; renderList(residents); document.querySelectorAll('.marker').forEach(m=>m.classList.remove('active','search-match')); detail.innerHTML='<h2>Select a unit</h2><div class="sub">Click a number on the map or search above.</div>'; }
 addMarkers();
 renderList(residents);
 function scrollToTop() {
-window.scrollTo({
-top: 0,
-behavior: 'smooth'
-});
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
 }
 
 window.addEventListener('scroll', () => {
-const btn = document.getElementById('topBtn');
+  const btn = document.getElementById('topBtn');
 
-if (window.scrollY > 300) {
-btn.classList.add('show');
-} else {
-btn.classList.remove('show');
-}
+  if (window.scrollY > 300) {
+    btn.classList.add('show');
+  } else {
+    btn.classList.remove('show');
+  }
 });
